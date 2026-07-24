@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{# Display the complete collection of saved notes. #}
+
+{% block title %}
+    All Notes
+{% endblock %}
+
+{% block content %}
+    <h2>All Notes</h2>
+
+    {# Provide a shortcut to the note creation form. #}
+    <p>
+        <a class="button-link" href="{% url 'note_create' %}">
+            Add New Note
+        </a>
+    </p>
+
+    <section class="note-grid">
+        {# Render one article for each Note object supplied by the view. #}
+        {% for note in notes %}
+            <article>
+                <h3>
+                    {# Link the title to the full detail view. #}
+                    <a href="{% url 'note_detail' note.pk %}">
+                        {{ note.title }}
+                    </a>
+                </h3>
+
+                <p>{{ note.content }}</p>
+
+                {# Display timestamps maintained by the model. #}
+                <p class="note-meta">
+                    Created: {{ note.created_at }}
+                </p>
+
+                <p class="note-meta">
+                    Last modified: {{ note.modified_at }}
+                </p>
+
+                <div class="actions">
+                    {# Pass the note primary key to the edit and delete routes. #}
+                    <a class="button-link"
+                       href="{% url 'note_update' note.pk %}">
+                        Edit
+                    </a>
+
+                    <a class="delete-link"
+                       href="{% url 'note_delete' note.pk %}">
+                        Delete
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            {# Render this message when the queryset contains no notes. #}
+            <p>No notes have been created yet.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

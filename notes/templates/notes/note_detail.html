@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{# Display one complete note using the shared application layout. #}
+
+{% block title %}
+    {{ note.title }}
+{% endblock %}
+
+{% block content %}
+    <article>
+        {# Show the complete note supplied by note_detail(). #}
+        <h2>{{ note.title }}</h2>
+
+        <p>{{ note.content }}</p>
+
+        <p class="note-meta">
+            Created: {{ note.created_at }}
+        </p>
+
+        <p class="note-meta">
+            Last modified: {{ note.modified_at }}
+        </p>
+
+        <div class="actions">
+            {# Use the note primary key to build the edit and delete URLs. #}
+            <a class="button-link"
+               href="{% url 'note_update' note.pk %}">
+                Edit
+            </a>
+
+            <a class="delete-link"
+               href="{% url 'note_delete' note.pk %}">
+                Delete
+            </a>
+        </div>
+    </article>
+
+    {# Return to the page that lists all saved notes. #}
+    <p>
+        <a class="button-link" href="{% url 'note_list' %}">
+            Back to Notes
+        </a>
+    </p>
+{% endblock %}

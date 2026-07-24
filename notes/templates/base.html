@@ -1,0 +1,44 @@
+{% load static %}
+{# Load Django's static-file template tag for the stylesheet below. #}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {# Child templates can replace this block with a page-specific title. #}
+        {% block title %}
+            Sticky Notes
+        {% endblock %}
+    </title>
+
+    {# Apply the shared stylesheet to every page that extends this template. #}
+    <link rel="stylesheet" href="{% static 'notes/style.css' %}">
+</head>
+<body>
+
+    {# Shared site header and primary navigation. #}
+    <header>
+        <h1>Sticky Notes</h1>
+
+        <nav>
+            <a href="{% url 'note_list' %}">All Notes</a>
+            <a href="{% url 'note_create' %}">Create Note</a>
+        </nav>
+    </header>
+
+    <main>
+        {# Page-specific content is inserted here by child templates. #}
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {# Shared footer displayed consistently across the application. #}
+    <footer>
+        <p>Sticky Notes Application</p>
+    </footer>
+
+</body>
+</html>

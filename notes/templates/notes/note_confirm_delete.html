@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{# Reuse the shared layout for the delete confirmation page. #}
+
+{% block title %}
+    Delete Note
+{% endblock %}
+
+{% block content %}
+    <h1>Delete Note</h1>
+
+    {# Show the title so the user can verify which note will be deleted. #}
+    <p>
+        Are you sure you want to delete
+        "<strong>{{ note.title }}</strong>"?
+    </p>
+
+    {# Require POST so deletion cannot occur by simply opening a link. #}
+    <form method="post">
+        {% csrf_token %}
+        {# The CSRF token protects the form from forged requests. #}
+
+        <button type="submit" class="delete-link">
+            Delete Note
+        </button>
+    </form>
+
+    {# Cancel leaves the note unchanged and returns to the list page. #}
+    <p>
+        <a class="button-link" href="{% url 'note_list' %}">
+            Cancel
+        </a>
+    </p>
+{% endblock %}
